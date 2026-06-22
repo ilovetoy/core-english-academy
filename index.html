@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CORE 영어학원 — 수능·내신, 데이터로 완성하는 1등급</title>
+  <meta name="description" content="검증된 강사진과 데이터 기반 성적관리로 수능·내신 1등급을 함께 만듭니다. 무료 레벨테스트 신청하세요." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // 다크모드 플래시 방지: 렌더 전에 저장된 테마 적용
+    (function () {
+      try {
+        var t = localStorage.getItem('core-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- [A] 공지바 -->
+  <div class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <p class="topbar__text">
+        📣 2026 신학기 등록 접수 중 — <strong>무료 레벨테스트</strong> 선착순 신청 받습니다.
+        <a href="#cta" class="topbar__link">신청하기 →</a>
+      </p>
+      <button class="topbar__close" id="topbarClose" aria-label="공지 닫기">오늘 그만보기 ✕</button>
+    </div>
+  </div>
+
+  <!-- [B] 헤더 -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <svg class="logo__mark" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
+          <rect width="36" height="36" rx="10" fill="url(#lgH)"/>
+          <path d="M18 9 31 14.5 18 20 5 14.5Z" fill="#fff"/>
+          <path d="M11 17.5V23s3 2.6 7 2.6 7-2.6 7-2.6v-5.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="31" y1="14.5" x2="31" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__text">CORE<i>영어학원</i></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#about">학원소개</a>
+        <a href="#program">프로그램</a>
+        <a href="#teachers">강사진</a>
+        <a href="#reviews">수강후기</a>
+        <a href="#cta" class="nav__cta">상담 신청</a>
+      </nav>
+      <div class="header__tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환" title="다크모드 전환">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- [C] 히어로 -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="badge">2026 수능·내신 대비반 모집</span>
+        <h1 class="hero__title">수능 1등급,<br /><span class="grad">데이터로 완성</span>합니다.</h1>
+        <p class="hero__sub">
+          감(感)이 아니라 데이터로 관리합니다.<br />
+          검증된 강사진과 1:1 밀착 성적 관리로, 오를 수밖에 없는 영어를 만듭니다.
+        </p>
+        <div class="hero__actions">
+          <a href="#cta" class="btn btn--primary">무료 레벨테스트 신청</a>
+          <a href="#program" class="btn btn--ghost">커리큘럼 보기</a>
+        </div>
+        <p class="hero__trust">
+          <span class="stars">★★★★★</span>
+          <strong>4.9</strong> · 재원생·학부모 후기 <strong>2,300+</strong>
+        </p>
+      </div>
+
+      <!-- 우측: 성적 상승 그래프 카드 -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="grade-card">
+          <div class="grade-card__top">
+            <span class="grade-card__label">영어 모의고사 등급</span>
+            <span class="grade-card__pill">+4등급 ↑</span>
+          </div>
+          <svg class="grade-card__chart" viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <polyline points="10,140 70,120 130,95 190,70 250,40 310,16"
+              fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="10,140 70,120 130,95 190,70 250,40 310,16 310,160 10,160" fill="url(#fill)"/>
+            <circle cx="310" cy="16" r="7" fill="#fff" stroke="#2563EB" stroke-width="4"/>
+          </svg>
+          <div class="grade-card__foot">
+            <div><b>5등급</b><span>입학 시</span></div>
+            <div class="arrow">→</div>
+            <div><b class="hl-grade">1등급</b><span>6개월 후</span></div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--a">📈 평균 1.8등급 상승</div>
+        <div class="float-chip float-chip--b">✅ 출결·과제 실시간 알림</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- [D] 통계바 -->
+  <section class="stats" id="about">
+    <div class="container stats__grid">
+      <div class="stat"><b class="count" data-to="12000" data-suffix="+">0</b><span>누적 수강생</span></div>
+      <div class="stat"><b class="count" data-to="1.8" data-suffix="등급↑" data-decimal="1">0</b><span>평균 성적 상승</span></div>
+      <div class="stat"><b class="count" data-to="98" data-suffix="%">0</b><span>재원생 만족도</span></div>
+      <div class="stat"><b>15:1</b><span>소수정예 관리</span></div>
+    </div>
+  </section>
+
+  <!-- [E] 철학 -->
+  <section class="philosophy reveal">
+    <div class="container narrow center">
+      <h2 class="big-statement">
+        우리는 점수만 올리지 않습니다. <span class="hl">스스로 읽고 쓰는 힘</span>을 길러
+        시험이 끝나도 남는 <span class="hl">진짜 영어 실력</span>을 완성합니다.
+      </h2>
+      <p class="muted center">
+        모든 학생의 약점은 다릅니다. CORE는 데이터로 약점을 진단하고<br />
+        한 명 한 명에게 맞는 학습 설계로, 가장 빠른 길을 안내합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- [F] 결과 마퀴 -->
+  <section class="results">
+    <div class="results__track" id="resultsTrack">
+      <span class="result-chip"><b>김O준</b> 5등급 → <em>1등급</em> · 6개월</span>
+      <span class="result-chip"><b>이O서</b> 내신 4등급 → <em>1등급</em> · 한 학기</span>
+      <span class="result-chip"><b>박O민</b> 모의 3등급 → <em>1등급</em> · 4개월</span>
+      <span class="result-chip"><b>최O아</b> 6등급 → <em>2등급</em> · 5개월</span>
+      <span class="result-chip"><b>정O우</b> 내신 3등급 → <em>1등급</em> · 두 학기</span>
+      <span class="result-chip"><b>한O linh</b> 수능 영어 <em>1등급 달성</em></span>
+      <span class="result-chip"><b>윤O호</b> 4등급 → <em>1등급</em> · 7개월</span>
+      <span class="result-chip"><b>장O연</b> 내신 5등급 → <em>2등급</em> · 한 학기</span>
+    </div>
+  </section>
+
+  <!-- [G] 프로그램 -->
+  <section class="soft" id="program">
+    <div class="container">
+      <p class="eyebrow">프로그램</p>
+      <h2 class="section-title">목표에 맞춰 설계된<br />4가지 핵심 커리큘럼.</h2>
+
+      <div class="prog-grid">
+        <article class="prog-card reveal">
+          <div class="prog-card__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>내신 집중반</h3>
+          <p>학교별 시험 범위·출제 경향을 분석해 내신 1등급을 겨냥한 맞춤 대비반이에요.</p>
+        </article>
+
+        <article class="prog-card reveal">
+          <div class="prog-card__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+          </div>
+          <h3>수능 실전반</h3>
+          <p>유형별 풀이 전략과 시간 관리까지, 실전 감각을 끌어올리는 수능 영어 집중반이에요.</p>
+        </article>
+
+        <article class="prog-card reveal">
+          <div class="prog-card__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>
+          </div>
+          <h3>모의고사 분석</h3>
+          <p>틀린 문제를 데이터로 누적·분석해 약점 유형만 골라 반복 보완하는 시스템이에요.</p>
+        </article>
+
+        <article class="prog-card reveal">
+          <div class="prog-card__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          </div>
+          <h3>1:1 첨삭 관리</h3>
+          <p>영작·서술형을 전담 강사가 직접 첨삭하고, 학습 로드맵을 함께 점검해드려요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- [H] 왜 코어인가 -->
+  <section class="why">
+    <div class="container">
+      <p class="eyebrow">WHY CORE</p>
+      <h2 class="section-title">성적이 오를 수밖에 없는<br />네 가지 이유.</h2>
+
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <div class="why-card__ico">🎓</div>
+          <h3>검증된 강사진</h3>
+          <p>최소 5년 이상 입시 경력과 자체 평가를 통과한 전임 강사만 강단에 섭니다.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="why-card__ico">📊</div>
+          <h3>데이터 기반 관리</h3>
+          <p>출결·과제·시험 데이터를 누적해 학생별 약점을 객관적으로 진단합니다.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="why-card__ico">👥</div>
+          <h3>소수정예 밀착</h3>
+          <p>강사 1인당 15명 이하. 모든 학생이 빠짐없이 케어받는 환경을 지킵니다.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="why-card__ico">📱</div>
+          <h3>365 학습 케어</h3>
+          <p>학습 현황·성적 리포트를 학부모님께 실시간으로 투명하게 공유합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- [H-2] 강사진 -->
+  <section class="soft" id="teachers">
+    <div class="container">
+      <p class="eyebrow">강사진</p>
+      <h2 class="section-title">실력으로 증명하는<br />CORE 전임 강사진.</h2>
+
+      <div class="teacher-grid">
+        <article class="teacher-card reveal">
+          <div class="teacher-card__photo" style="--c1:#2563eb;--c2:#60a5fa">
+            <span class="teacher-card__init">민서</span>
+            <span class="teacher-card__badge">원장</span>
+          </div>
+          <h3>김민서 <small>원장 · 수능 영어 총괄</small></h3>
+          <p class="teacher-card__career">입시 경력 15년 · 누적 1등급 배출 다수</p>
+          <p class="teacher-card__quote">“독해는 재능이 아니라 매일의 습관으로 완성됩니다.”</p>
+        </article>
+
+        <article class="teacher-card reveal">
+          <div class="teacher-card__photo" style="--c1:#7c3aed;--c2:#a78bfa">
+            <span class="teacher-card__init">준호</span>
+          </div>
+          <h3>이준호 <small>내신 · 서술형 담당</small></h3>
+          <p class="teacher-card__career">입시 경력 10년 · 학교별 내신 분석 전문</p>
+          <p class="teacher-card__quote">“학교 시험은 출제 패턴만 알아도 절반은 잡힙니다.”</p>
+        </article>
+
+        <article class="teacher-card reveal">
+          <div class="teacher-card__photo" style="--c1:#0ea5e9;--c2:#38bdf8">
+            <span class="teacher-card__init">지영</span>
+          </div>
+          <h3>박지영 <small>수능 실전 · 모의고사</small></h3>
+          <p class="teacher-card__career">입시 경력 12년 · 실전 풀이 전략 설계</p>
+          <p class="teacher-card__quote">“시간 관리가 곧 등급입니다. 전략으로 끝까지 풉니다.”</p>
+        </article>
+
+        <article class="teacher-card reveal">
+          <div class="teacher-card__photo" style="--c1:#10b981;--c2:#34d399">
+            <span class="teacher-card__init">현우</span>
+          </div>
+          <h3>최현우 <small>중등 기초 · 문법</small></h3>
+          <p class="teacher-card__career">입시 경력 8년 · 기초 다지기 커리큘럼</p>
+          <p class="teacher-card__quote">“기초가 단단하면 고등 영어가 두렵지 않습니다.”</p>
+        </article>
+      </div>
+      <p class="teacher-note">※ 강사 프로필 이미지는 데모용입니다. 실제 강사 사진으로 교체할 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- [I] 후기 (인스타 스타일 캐러셀) -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <h2 class="section-title center">CORE와 함께한<br /><span class="hl">진짜 후기</span>예요.</h2>
+
+      <div class="carousel">
+        <button class="carousel__arrow carousel__arrow--prev" id="prevBtn" aria-label="이전">‹</button>
+        <div class="carousel__viewport">
+          <div class="carousel__track" id="reviewTrack">
+
+            <article class="ig-post">
+              <header class="ig-head">
+                <span class="ig-avatar" style="--c1:#2563EB;--c2:#60A5FA">JH</span>
+                <div class="ig-meta"><strong>jihoon_dad</strong><span>고2 학부모 · 내신</span></div>
+                <span class="ig-dots">⋯</span>
+              </header>
+              <div class="ig-photo" style="background-image:url('https://picsum.photos/seed/core1/600/750')"></div>
+              <div class="ig-actions"><span class="ig-ico ig-ico--heart liked"></span><span class="ig-ico ig-ico--comment"></span><span class="ig-ico ig-ico--share"></span><span class="ig-ico ig-ico--bookmark"></span></div>
+              <p class="ig-likes">좋아요 <b>214</b>개</p>
+              <p class="ig-caption"><b>jihoon_dad</b> 매주 학습 리포트가 와서 멀리서도 안심돼요. 내신 4등급이 한 학기 만에 1등급 🎯</p>
+              <p class="ig-time">2일 전</p>
+            </article>
+
+            <article class="ig-post">
+              <header class="ig-head">
+                <span class="ig-avatar" style="--c1:#7C3AED;--c2:#A78BFA">SY</span>
+                <div class="ig-meta"><strong>seoyeon_study</strong><span>고3 · 수능</span></div>
+                <span class="ig-dots">⋯</span>
+              </header>
+              <div class="ig-photo" style="background-image:url('https://picsum.photos/seed/core2/600/750')"></div>
+              <div class="ig-actions"><span class="ig-ico ig-ico--heart liked"></span><span class="ig-ico ig-ico--comment"></span><span class="ig-ico ig-ico--share"></span><span class="ig-ico ig-ico--bookmark"></span></div>
+              <p class="ig-likes">좋아요 <b>389</b>개</p>
+              <p class="ig-caption"><b>seoyeon_study</b> 약점 유형만 콕 집어 반복하니까 모의고사 등급이 진짜 올라요 📈 #수능영어</p>
+              <p class="ig-time">4일 전</p>
+            </article>
+
+            <article class="ig-post">
+              <header class="ig-head">
+                <span class="ig-avatar" style="--c1:#0EA5E9;--c2:#38BDF8">MJ</span>
+                <div class="ig-meta"><strong>minjun.k</strong><span>중3 · 내신</span></div>
+                <span class="ig-dots">⋯</span>
+              </header>
+              <div class="ig-photo" style="background-image:url('https://picsum.photos/seed/core3/600/750')"></div>
+              <div class="ig-actions"><span class="ig-ico ig-ico--heart liked"></span><span class="ig-ico ig-ico--comment"></span><span class="ig-ico ig-ico--share"></span><span class="ig-ico ig-ico--bookmark"></span></div>
+              <p class="ig-likes">좋아요 <b>156</b>개</p>
+              <p class="ig-caption"><b>minjun.k</b> 영어 진짜 싫어했는데 첨삭 받으면서 영작이 재밌어졌어요 ✍️ #영어자신감</p>
+              <p class="ig-time">6일 전</p>
+            </article>
+
+            <article class="ig-post">
+              <header class="ig-head">
+                <span class="ig-avatar" style="--c1:#F59E0B;--c2:#FBBF24">HA</span>
+                <div class="ig-meta"><strong>hayoung_mom</strong><span>고1 학부모 · 종합</span></div>
+                <span class="ig-dots">⋯</span>
+              </header>
+              <div class="ig-photo" style="background-image:url('https://picsum.photos/seed/core4/600/750')"></div>
+              <div class="ig-actions"><span class="ig-ico ig-ico--heart liked"></span><span class="ig-ico ig-ico--comment"></span><span class="ig-ico ig-ico--share"></span><span class="ig-ico ig-ico--bookmark"></span></div>
+              <p class="ig-likes">좋아요 <b>278</b>개</p>
+              <p class="ig-caption"><b>hayoung_mom</b> 선생님이 우리 아이 공부 습관까지 잡아주셔서 너무 감사해요 💙 #믿고맡김</p>
+              <p class="ig-time">1주 전</p>
+            </article>
+
+            <article class="ig-post">
+              <header class="ig-head">
+                <span class="ig-avatar" style="--c1:#10B981;--c2:#34D399">DW</span>
+                <div class="ig-meta"><strong>dongwoo_1</strong><span>고3 · 수능</span></div>
+                <span class="ig-dots">⋯</span>
+              </header>
+              <div class="ig-photo" style="background-image:url('https://picsum.photos/seed/core5/600/750')"></div>
+              <div class="ig-actions"><span class="ig-ico ig-ico--heart liked"></span><span class="ig-ico ig-ico--comment"></span><span class="ig-ico ig-ico--share"></span><span class="ig-ico ig-ico--bookmark"></span></div>
+              <p class="ig-likes">좋아요 <b>431</b>개</p>
+              <p class="ig-caption"><b>dongwoo_1</b> 실전 모의고사 시간 관리 전략 덕분에 수능 영어 1등급 받았습니다 🙌</p>
+              <p class="ig-time">2주 전</p>
+            </article>
+
+          </div>
+        </div>
+        <button class="carousel__arrow carousel__arrow--next" id="nextBtn" aria-label="다음">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- [J] 상담신청 폼 -->
+  <section class="cta" id="cta">
+    <div class="container cta__grid">
+      <div class="cta__copy reveal">
+        <h2 class="cta__title">지금, <span class="grad">1등급의 출발선</span>에 서세요.</h2>
+        <p class="cta__sub">무료 레벨테스트로 내 약점과 목표까지의 거리를 정확히 확인해보세요. 신청하시면 담당 매니저가 연락드립니다.</p>
+        <ul class="cta__benefits">
+          <li>1:1 레벨 진단 & 약점 리포트 제공</li>
+          <li>목표 등급까지의 맞춤 학습 로드맵 설계</li>
+          <li>상담 후 등록 부담 없이 결정하세요</li>
+        </ul>
+        <p class="cta__call">전화 상담 <strong>02-1234-5678</strong> · 평일 10:00~22:00</p>
+      </div>
+
+      <form class="cta__form reveal" id="consultForm" novalidate>
+        <h3 class="cta__form-title">무료 레벨테스트 신청</h3>
+
+        <label class="field">
+          <span>학생 이름 <i>*</i></span>
+          <input type="text" name="name" placeholder="이름을 입력하세요" autocomplete="name" />
+        </label>
+
+        <label class="field">
+          <span>연락처 <i>*</i></span>
+          <input type="tel" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>학년</span>
+            <select name="grade">
+              <option value="">선택</option>
+              <option>중1</option><option>중2</option><option>중3</option>
+              <option>고1</option><option>고2</option><option>고3</option>
+              <option>재수·N수</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>관심 프로그램</span>
+            <select name="program">
+              <option value="">선택</option>
+              <option>내신 집중반</option>
+              <option>수능 실전반</option>
+              <option>모의고사 분석</option>
+              <option>1:1 첨삭 관리</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="consent" />
+          <span>개인정보 수집·이용에 동의합니다. <i>*</i></span>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--lg cta__submit">신청하기</button>
+
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- [K] 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <nav class="footer__links">
+        <a href="#">학원 소개</a><span>·</span>
+        <a href="#">개인정보 처리방침</a><span>·</span>
+        <a href="#">이용약관</a><span>·</span>
+        <a href="#">오시는 길</a>
+      </nav>
+      <div class="footer__logo">
+        <svg class="logo__mark" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="lgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
+          <rect width="36" height="36" rx="10" fill="url(#lgF)"/>
+          <path d="M18 9 31 14.5 18 20 5 14.5Z" fill="#fff"/>
+          <path d="M11 17.5V23s3 2.6 7 2.6 7-2.6 7-2.6v-5.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="31" y1="14.5" x2="31" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        CORE<span>영어학원</span>
+      </div>
+      <div class="footer__info">
+        <p>대표: 홍길동 · 학원등록번호: 제0000호 · 사업자등록번호: 000-00-00000</p>
+        <p>서울특별시 ○○구 ○○대로 123, 4층 · 대표전화 02-1234-5678</p>
+        <p>© 2026 CORE English Academy. All Rights Reserved.</p>
+      </div>
+      <p class="footer__edu">※ 본 페이지는 모그와이 랜딩 구조를 참고해 만든 데모입니다. 통계·후기·합격 사례·연락처는 예시이며, 강사/배경 이미지는 placeholder입니다.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
